@@ -1,0 +1,309 @@
+{
+  "CWE113_HTTP_Response_Splitting__console_readLine_addCookieServlet_09.java": {
+    "filename": "CWE113_HTTP_Response_Splitting__console_readLine_addCookieServlet_09.java",
+    "vulnerable": true,
+    "cwe": "CWE-113",
+    "confidence": 1.0,
+    "explanation": "The application reads unvalidated user input directly from the console via readLine() and then uses it without sanitization in an HTTP cookie, which is added to the HttpServletResponse. An attacker could inject CRLF sequences to split the HTTP response and inject arbitrary headers or content.",
+    "locations": [
+      {
+        "line": 48,
+        "code": "data = readerBuffered.readLine();"
+      },
+      {
+        "line": 79,
+        "code": "response.addCookie(cookieSink);"
+      }
+    ]
+  },
+  "CWE129_Improper_Validation_of_Array_Index__connect_tcp_array_read_check_max_21.java": {
+    "filename": "CWE129_Improper_Validation_of_Array_Index__connect_tcp_array_read_check_max_21.java",
+    "vulnerable": true,
+    "cwe": "CWE-129",
+    "confidence": 0.9,
+    "explanation": "The program reads an integer from a TCP socket connection, which is user-controlled. This integer, assigned to the 'data' variable, is intended to be used as an array index. The 'BadSink' described in the problem statement explicitly states that it 'Read from array after verifying that data less than array.length (but not verifying that data is at least 0)'. This means a negative index provided by an attacker via the TCP connection would lead to an ArrayIndexOutOfBoundsException, as the lower bound (data >= 0) is not validated.",
+    "locations": [
+      {
+        "line": 64,
+        "code": "data = Integer.parseInt(stringNumber.trim());"
+      }
+    ]
+  },
+  "CWE129_Improper_Validation_of_Array_Index__random_array_size_61a.java": {
+    "filename": "CWE129_Improper_Validation_of_Array_Index__random_array_size_61a.java",
+    "vulnerable": true,
+    "cwe": "CWE-129",
+    "confidence": 1.0,
+    "explanation": "The 'data' variable, used to set the array size, is sourced from a random value which could be zero. The validation 'data >= 0' incorrectly allows a size of 0. If 'data' is 0, an empty array is created, and the subsequent attempt to access 'array[0]' will result in an ArrayIndexOutOfBoundsException.",
+    "locations": [
+      {
+        "line": 34,
+        "code": "array = new int[data];"
+      },
+      {
+        "line": 39,
+        "code": "array[0] = 5;"
+      }
+    ]
+  },
+  "CWE190_Integer_Overflow__byte_console_readLine_multiply_16.java": {
+    "filename": "CWE190_Integer_Overflow__byte_console_readLine_multiply_16.java",
+    "vulnerable": true,
+    "cwe": "CWE190",
+    "confidence": 1.0,
+    "explanation": "The program reads a byte value from console input without adequate validation. This user-controlled byte is then multiplied by 2. If the input value is greater than 63 (e.g., 64), the multiplication `data * 2` will exceed `Byte.MAX_VALUE` (127), causing an integer overflow where the result wraps around to a negative value, leading to unexpected behavior.",
+    "locations": [
+      {
+        "line": 66,
+        "code": "data = Byte.parseByte(stringNumber.trim());"
+      },
+      {
+        "line": 84,
+        "code": "byte result = (byte)(data * 2);"
+      }
+    ]
+  },
+  "CWE190_Integer_Overflow__int_Property_multiply_17.java": {
+    "filename": "CWE190_Integer_Overflow__int_Property_multiply_17.java",
+    "vulnerable": true,
+    "cwe": "CWE-190",
+    "confidence": 1.0,
+    "explanation": "The `bad()` method reads an integer from `System.getProperty(\"user.home\")` which, in this test case's context, is treated as a potentially user-controllable input. This integer `data` is then multiplied by 2. If the parsed `data` is a large positive value (e.g., greater than `Integer.MAX_VALUE / 2`), the multiplication `data * 2` will result in an integer overflow, leading to an incorrect, typically negative, value.",
+    "locations": [
+      {
+        "line": 46,
+        "code": "data = Integer.parseInt(stringNumber.trim());"
+      },
+      {
+        "line": 55,
+        "code": "int result = (int)(data * 2);"
+      }
+    ]
+  },
+  "CWE191_Integer_Underflow__byte_min_multiply_04.java": {
+    "filename": "CWE191_Integer_Underflow__byte_min_multiply_04.java",
+    "vulnerable": true,
+    "cwe": "CWE-191",
+    "confidence": 1.0,
+    "explanation": "The `bad()` method initializes `data` with `Byte.MIN_VALUE` (-128). Inside the `if (data < 0)` block, `data` is multiplied by 2, resulting in -256. When this `int` result (-256) is cast back to a `byte`, it underflows and wraps around to 0, which is an incorrect and unexpected value for a mathematical multiplication by 2.",
+    "locations": [
+      {
+        "line": 43,
+        "code": "byte result = (byte)(data * 2);"
+      }
+    ]
+  },
+  "CWE191_Integer_Underflow__int_File_sub_04.java": {
+    "filename": "CWE191_Integer_Underflow__int_File_sub_04.java",
+    "vulnerable": true,
+    "cwe": "CWE-191",
+    "confidence": 0.9,
+    "explanation": "The 'data' integer is sourced from an external file ('C:\\data.txt') which is considered user-controllable input. This value is parsed into an integer but lacks validation to prevent an integer underflow. If the file contains 'Integer.MIN_VALUE' or a sufficiently small number, a subsequent subtraction operation (implied by the CWE context) would lead to an integer underflow.",
+    "locations": [
+      {
+        "line": 59,
+        "code": "/* POTENTIAL FLAW: Read data from a file */"
+      },
+      {
+        "line": 63,
+        "code": "data = Integer.parseInt(stringNumber.trim());"
+      }
+    ]
+  },
+  "CWE191_Integer_Underflow__int_listen_tcp_sub_81_bad.java": {
+    "filename": "CWE191_Integer_Underflow__int_listen_tcp_sub_81_bad.java",
+    "vulnerable": true,
+    "cwe": "CWE191",
+    "confidence": 1.0,
+    "explanation": "The 'data' variable, which can be controlled by a TCP listener (user input), is directly used in a subtraction operation without validation. If 'data' is Integer.MIN_VALUE, subtracting 1 will cause an integer underflow, wrapping the result to Integer.MAX_VALUE.",
+    "locations": [
+      {
+        "line": 24,
+        "code": "int result = (int)(data - 1);"
+      }
+    ]
+  },
+  "CWE197_Numeric_Truncation_Error__int_Environment_to_short_74b.java": {
+    "filename": "CWE197_Numeric_Truncation_Error__int_Environment_to_short_74b.java",
+    "vulnerable": true,
+    "cwe": "CWE197",
+    "confidence": 1.0,
+    "explanation": "The code performs a narrowing primitive conversion from 'int' to 'short' without validating that the 'int' value is within the 'short' data type's range. If the 'int' value (potentially from an environment variable) exceeds Short.MAX_VALUE or falls below Short.MIN_VALUE, a numeric truncation error will occur.",
+    "locations": [
+      {
+        "line": 24,
+        "code": "IO.writeLine((short)data);"
+      },
+      {
+        "line": 34,
+        "code": "IO.writeLine((short)data);"
+      }
+    ]
+  },
+  "CWE259_Hard_Coded_Password__passwordAuth_54c.java": {
+    "filename": "CWE259_Hard_Coded_Password__passwordAuth_54c.java",
+    "vulnerable": false,
+    "cwe": null,
+    "confidence": 1.0,
+    "explanation": "This file acts as an intermediary in a data flow, passing the 'data' argument to another class (CWE259_Hard_Coded_Password__passwordAuth_54d). It does not originate a hardcoded password (the source is expected in an earlier file) nor does it use the password in a vulnerable sink (the sink is expected in a later file). Therefore, this specific file is not vulnerable to CWE-259.",
+    "locations": []
+  },
+  "CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_kerberosKey_53b.java": {
+    "filename": "CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_kerberosKey_53b.java",
+    "vulnerable": true,
+    "cwe": "CWE319",
+    "confidence": 1.0,
+    "explanation": "The `badSink` method receives a `password` that, according to the template comments, originates from a cleartext TCP connection ('BadSource: connect_tcp'). It then passes this sensitive cleartext password directly to `CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_kerberosKey_53c().badSink()`, which is intended to use the password without proper decryption in `KerberosKey()`. This intermediate step directly contributes to the vulnerable flow of cleartext transmission and subsequent cleartext use of sensitive information.",
+    "locations": [
+      {
+        "line": 23,
+        "code": "(new CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_kerberosKey_53c()).badSink(password );"
+      }
+    ]
+  },
+  "CWE369_Divide_by_Zero__int_connect_tcp_modulo_04.java": {
+    "filename": "CWE369_Divide_by_Zero__int_connect_tcp_modulo_04.java",
+    "vulnerable": true,
+    "cwe": "CWE369",
+    "confidence": 0.9,
+    "explanation": "The application reads an integer from an unauthenticated TCP connection. An attacker can provide '0' as input. The parsed value is then assigned to the 'data' variable without validation for zero. Based on the file name and comments (CWE369_Divide_by_Zero__int_connect_tcp_modulo, BadSink: Modulo by a value that may be zero), this 'data' value is intended to be used in a modulo operation later without checking for zero, leading to a java.lang.ArithmeticException.",
+    "locations": [
+      {
+        "line": 50,
+        "code": "data = Integer.parseInt(stringNumber.trim());"
+      }
+    ]
+  },
+  "CWE400_Resource_Exhaustion__console_readLine_write_21.java": {
+    "filename": "CWE400_Resource_Exhaustion__console_readLine_write_21.java",
+    "vulnerable": true,
+    "cwe": "CWE-400",
+    "confidence": 0.9,
+    "explanation": "The application reads an integer 'count' from console input without validating its range. This unvalidated 'count' is then passed to a sink function ('badSink') where it is intended to control the number of write operations to a file. Providing a very large number for 'count' could lead to resource exhaustion (e.g., disk space, CPU) and a denial of service.",
+    "locations": [
+      {
+        "line": 56,
+        "code": "count = Integer.parseInt(stringNumber.trim());"
+      },
+      {
+        "line": 86,
+        "code": "badSink(count );"
+      }
+    ]
+  },
+  "CWE400_Resource_Exhaustion__sleep_max_value_71b.java": {
+    "filename": "CWE400_Resource_Exhaustion__sleep_max_value_71b.java",
+    "vulnerable": true,
+    "cwe": "CWE-400",
+    "confidence": 1.0,
+    "explanation": "The `badSink` method (and `goodG2BSink`) uses an integer received from an external object without proper validation as the argument for `Thread.sleep()`. If this integer is excessively large (e.g., Integer.MAX_VALUE), it can cause the thread to sleep for an extremely long time, leading to resource exhaustion or a denial of service.",
+    "locations": [
+      {
+        "line": 28,
+        "code": "Thread.sleep(count);"
+      },
+      {
+        "line": 38,
+        "code": "Thread.sleep(count);"
+      }
+    ]
+  },
+  "CWE789_Uncontrolled_Mem_Alloc__connect_tcp_HashMap_51b.java": {
+    "filename": "CWE789_Uncontrolled_Mem_Alloc__connect_tcp_HashMap_51b.java",
+    "vulnerable": true,
+    "cwe": "CWE-789",
+    "confidence": 0.9,
+    "explanation": "The `badSink` method uses the unvalidated `data` parameter directly as the initial capacity for a HashMap. If `data` comes from an untrusted source (like a TCP connection, as indicated by the BadSource comment) and is excessively large, it can lead to an OutOfMemoryError or severe performance degradation, causing a Denial of Service (DoS).",
+    "locations": [
+      {
+        "line": 28,
+        "code": "HashMap intHashMap = new HashMap(data);"
+      }
+    ]
+  },
+  "CWE80_XSS__CWE182_Servlet_listen_tcp_68a.java": {
+    "filename": "CWE80_XSS__CWE182_Servlet_listen_tcp_68a.java",
+    "vulnerable": true,
+    "cwe": "CWE-80",
+    "confidence": 1.0,
+    "explanation": "Untrusted data is read from a listening TCP socket, stored in a public static variable `data`, and then passed to `badSink` in another class. The class comments explicitly state that the sink displays this data in a web page after using `replaceAll()` to remove script tags, which is an insufficient defense against XSS (CWE-182). This leads to a Cross-Site Scripting (XSS) vulnerability.",
+    "locations": [
+      {
+        "line": 57,
+        "code": "data = readerBuffered.readLine();"
+      },
+      {
+        "line": 113,
+        "code": "(new CWE80_XSS__CWE182_Servlet_listen_tcp_68b()).badSink(request, response);"
+      }
+    ]
+  },
+  "CWE89_SQL_Injection__console_readLine_executeUpdate_71a.java": {
+    "filename": "CWE89_SQL_Injection__console_readLine_executeUpdate_71a.java",
+    "vulnerable": true,
+    "cwe": "CWE-89",
+    "confidence": 1.0,
+    "explanation": "User-controlled input read from the console via `readLine()` is passed directly to a `badSink` method in `CWE89_SQL_Injection__console_readLine_executeUpdate_71b` without validation or sanitization, allowing for SQL injection if the sink concatenates it into a SQL statement.",
+    "locations": [
+      {
+        "line": 51,
+        "code": "data = readerBuffered.readLine();"
+      },
+      {
+        "line": 70,
+        "code": "(new CWE89_SQL_Injection__console_readLine_executeUpdate_71b()).badSink((Object)data  );"
+      }
+    ]
+  },
+  "CWE89_SQL_Injection__File_executeBatch_01.java": {
+    "filename": "CWE89_SQL_Injection__File_executeBatch_01.java",
+    "vulnerable": true,
+    "cwe": "CWE89",
+    "confidence": 1.0,
+    "explanation": "Data read from an external file (C:\\data.txt) is directly concatenated into an SQL statement via `sqlStatement.addBatch()` without proper validation or parameterization. This allows an attacker to inject arbitrary SQL commands by manipulating the file content.",
+    "locations": [
+      {
+        "line": 56,
+        "code": "data = readerBuffered.readLine();"
+      },
+      {
+        "line": 86,
+        "code": "sqlStatement.addBatch(\"update users set hitcount=hitcount+1 where name='\" + names[i] + \"'\");"
+      }
+    ]
+  },
+  "CWE89_SQL_Injection__PropertiesFile_executeUpdate_41.java": {
+    "filename": "CWE89_SQL_Injection__PropertiesFile_executeUpdate_41.java",
+    "vulnerable": true,
+    "cwe": "CWE89",
+    "confidence": 1.0,
+    "explanation": "The application reads data from a .properties file, which is considered an external input. This data is then directly concatenated into an SQL `UPDATE` statement executed via `sqlStatement.executeUpdate()` without proper sanitization or parameterization. An attacker able to control the content of the 'data' property in the configuration file could inject arbitrary SQL commands.",
+    "locations": [
+      {
+        "line": 85,
+        "code": "data = properties.getProperty(\"data\");"
+      },
+      {
+        "line": 43,
+        "code": "int rowCount = sqlStatement.executeUpdate(\"insert into users (status) values ('updated') where name='\"+data+\"'\");"
+      }
+    ]
+  },
+  "CWE90_LDAP_Injection__Environment_17.java": {
+    "filename": "CWE90_LDAP_Injection__Environment_17.java",
+    "vulnerable": true,
+    "cwe": "CWE-90",
+    "confidence": 1.0,
+    "explanation": "User-controlled data from an environment variable ('ADD') is directly concatenated into an LDAP search query without proper sanitization or encoding, allowing for LDAP Injection.",
+    "locations": [
+      {
+        "line": 34,
+        "code": "data = System.getenv(\"ADD\");"
+      },
+      {
+        "line": 47,
+        "code": "String search = \"(cn=\" + data + \")\";"
+      }
+    ]
+  }
+}
